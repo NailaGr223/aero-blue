@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blue Frontier AeroWatch</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="logo">
+            <span class="naila-logo">🛫 N</span>
+            <span class="leila-logo">💻 L</span>
+        </div>
+            <div class="title">Blue Frontier AeroWatch</div>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="report.html">Report Incident</a></li>
+            <li><a href="paper.html">What we are based on</a></li>
+            <li><a href="about.html">About the Authors</a></li>
+        </ul>
+
+        <button id="theme-toggle" class="theme-toggle">🛫 N</button>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Protecting Kenya's Coastline</h1>
+            <p class="subtitle">Real-time monitoring from the sky and from the ground. Community-powered. Aerospace-inspired.</p>
+            
+            <div class="hero-buttons">
+                <a href="report.html" class="btn btn-primary">Report an Incident</a>
+                <a href="paper.html" class="btn btn-secondary">Read Research Summary</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Map -->
+    <section id="live-map" class="section">
+        <h2>Live Digital Twin - Kenyan Coastline</h2>
+        <div id="map" class="map-container"></div>
+    </section>
+
+    <!-- Key Features -->
+<section class="section">
+    <h2>Key Features</h2>
+    <div class="features-grid">
+        <div class="feature-card">
+            <h3>Real-Time Monitoring</h3>
+            <p>Combines satellite data, drone imagery and community reports to track coral health and mangrove conditions along the Kenyan coast.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Community Reporting</h3>
+            <p>Easy-to-use mobile-friendly system for fishers and locals to report illegal fishing, bleaching events, or mangrove damage instantly.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Early Warning System</h3>
+            <p>Alerts communities about potential flooding, bleaching risks, and extreme weather events before they cause major damage.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Biodiversity Credits</h3>
+            <p>Supports innovative financing by linking conservation efforts with biodiversity credits for sustainable funding.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Locally Managed Marine Areas</h3>
+            <p>Digital tools that help communities manage their LMMAs more effectively with data and mapping.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Data Dashboard</h3>
+            <p>Visual analytics showing trends, success stories, and areas that need urgent attention.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Our Impact -->
+<section class="section">
+    <h2>Our Impact So Far</h2>
+    <div class="impact-grid">
+        <div class="impact-card">
+            <h3>320+</h3>
+            <p>km of coastline monitored</p>
+        </div>
+        <div class="impact-card">
+            <h3>180+</h3>
+            <p>Community reports received</p>
+        </div>
+        <div class="impact-card">
+            <h3>45</h3>
+            <p>hectares of mangroves protected</p>
+        </div>
+        <div class="impact-card">
+            <h3>12</h3>
+            <p>Early warnings issued</p>
+        </div>
+    </div>
+</section>
+
+    <!-- Report -->
+    <section id="report" class="section">
+        <h2>Report an Incident</h2>
+        <p class="section-desc">Saw coral bleaching, illegal fishing, or mangrove damage? Your report helps protect our coast.</p>
+        <a href="report.html" class="btn btn-primary">Submit Report</a>
+    </section>
+
+    <!-- Research Summary -->
+    <section id="summary" class="section">
+        <h2>Research Summary</h2>
+        <div class="summary-box">
+            <p>The Blue Frontier looks at how Kenya can lead marine conservation by combining community knowledge, smart technology, and new ways of funding protection.</p>
+            <p>From Locally Managed Marine Areas in Lamu to biodiversity credits in Vanga, real solutions already exist on the ground.</p>
+            <a href="paper.html" class="btn btn-secondary">Read the Full Paper</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2026 Blue Frontier AeroWatch</p>
+        <p>Built by Naila Abdulhakim Said and Leila Abdulaziz</p>
+    </footer>
+
+    <!-- Leaflet JS -->
+   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+   <script>
+        // Initialize Map with Legend
+        document.addEventListener('DOMContentLoaded', function() {
+            const map = L.map('map').setView([-3.5, 39.8], 7);
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; OpenStreetMap contributors'
+            }).addTo(map);
+
+            // Coral Bleaching (Red)
+            L.circle([-3.0, 40.1], { 
+                color: '#ef4444', 
+                fillColor: '#ef4444', 
+                fillOpacity: 0.35, 
+                radius: 28000 
+            }).addTo(map).bindPopup("<b>High Coral Bleaching Risk</b><br>Lamu Area");
+
+            // Healthy Mangroves (Green)
+            L.circle([-4.2, 39.6], { 
+                color: '#14b8a6', 
+                fillColor: '#14b8a6', 
+                fillOpacity: 0.4, 
+                radius: 32000 
+            }).addTo(map).bindPopup("<b>Healthy Mangroves</b><br>Vanga Region");
+
+            // Flood Risk (Blue)
+            L.marker([-3.8, 39.7]).addTo(map)
+                .bindPopup("<b>Flood Risk Zone</b><br>Community Alert");
+
+            // Legend
+            const legend = L.control({position: 'bottomright'});
+            legend.onAdd = function() {
+                const div = L.DomUtil.create('div', 'map-legend');
+                div.innerHTML = `
+                    <strong>Legend</strong><br>
+                    <span style="color:#ef4444">●</span> High Coral Bleaching Risk<br>
+                    <span style="color:#14b8a6">●</span> Healthy Mangroves<br>
+                    <span style="color:#3b82f6">●</span> Flood Risk Zone
+                `;
+                return div;
+            };
+            legend.addTo(map);
+        });
+    </script>
+</body>
+</html>

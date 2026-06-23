@@ -1,0 +1,302 @@
+/* Blue Frontier AeroWatch - Clean & Consistent Themes */
+
+:root {
+    /* Naila Mode - Emerald Green + Gold (Default) */
+    --bg: #062822;
+    --heading: #b99c1b;
+    --text: #f0e6d2;
+}
+
+.leila-mode {
+    /* Leila Mode - Navy Blue + Gold */
+    --bg: #0d1d4b;
+    --heading: #b99c1b;
+    --text: #ffffff;
+}
+
+/* Base */
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+    font-family: Georgia, serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+}
+
+/* Navbar - Fixed Layout */
+.navbar {
+    background: rgba(0, 0, 0, 0.7);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    padding: 1rem 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 1000;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo {
+    font-size: 2rem;
+    display: inside flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.title {
+    font-size: 1.65rem;
+    font-weight: bold;
+    margin-left: 8px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+    margin-left: auto;
+    margin-right: 2rem;
+}
+
+.nav-links a {
+    color: #b99c1b;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: white;
+}
+
+/* Theme Toggle - Bigger Circle */
+#theme-toggle {
+    background: none;
+    border: 3px solid #b99c1b;
+    color: #b99c1b;
+    width: 82px;
+    height: 82px;
+    border-radius: 150%;
+    font-size: 1.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+#theme-toggle:hover {
+    background: #b99c1b;
+    color: #062822;
+}
+
+
+.hero, .section {
+    background: var(--bg)
+        radial-gradient(circle at 25% 25%, rgba(217, 178, 6, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 75% 65%, rgba(217, 178, 6, 0.09) 0%, transparent 50%),
+        radial-gradient(circle at 40% 80%, rgba(217, 178, 6, 0.07) 0%, transparent 40%);
+    padding: 160px 10% 100px;
+}
+
+.hero h1, h2 {
+    color: var(--heading);
+    font-size: 3.6rem;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 16px 36px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s;
+    background: #b99c1b;
+    color: #062822;
+}
+
+.btn:hover {
+    background: #f0d070;
+    transform: translateY(-3px);
+}
+
+
+.footer {
+    background: #121212;
+    color: #c8d4d4;
+    text-align: center;
+    padding: 4rem 10%;
+}
+.map-container {
+    height: 720px;
+    width: 75%;
+    border-radius: 16px;
+    border: 2px solid var(--heading);
+    overflow: hidden;
+}
+
+.map-note {
+    text-align: center;
+    margin-top: 1rem;
+    font-style: italic;
+    opacity: 0.8;
+}
+.form-container{
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 3rem;
+    background: rgba(255,255,255,0.1);
+    border-radius: 16px;
+}
+
+.form-container input, .form-container textarea {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid #d9b206;
+    background: rgba(255,255,255,0.1);
+    color: inherit;
+}
+.form-container select {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 1.5rem;
+    border-radius: 8px;
+    border: 1px solid #d9b206;
+    background: rgba(255,255,255,0.1);
+    color: black;
+}
+.paper-container {
+    max-width: 1800px;
+    margin: 0 auto;
+    padding: 3rem;
+    background: rgba(255,255,255,0.1);
+    border-radius: 16px;
+    font-size: 1.5rem;
+}
+.subtitle {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+}
+.section-desc {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+}
+.summary-box {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+}
+.map-legend {
+    background: rgba(0, 0, 0, 0.75);
+    color: white;
+    padding: 10px 14px;
+    border-radius: 8px;
+    line-height: 1.6;
+    font-size: 0.95rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+/* Swirl Background Effect */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 25% 25%, rgba(217, 178, 6, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 75% 65%, rgba(217, 178, 6, 0.09) 0%, transparent 50%),
+        radial-gradient(circle at 40% 80%, rgba(217, 178, 6, 0.07) 0%, transparent 40%);
+    pointer-events: none;
+    z-index: -1;
+    opacity: .75;
+}
+
+.leila-mode body::before {
+    background: 
+        radial-gradient(circle at 25% 25%, rgba(147, 197, 253, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 75% 65%, rgba(147, 197, 253, 0.09) 0%, transparent 50%),
+        radial-gradient(circle at 40% 80%, rgba(147, 197, 253, 0.07) 0%, transparent 40%);
+}
+.features-grid, .impact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 3rem auto 0;
+}
+
+.feature-card, .impact-card {
+    background: rgba(255,255,255,0.08);
+    padding: 2rem;
+    border-radius: 16px;
+    border: 1px solid rgba(217, 178, 6, 0.2);
+    text-align: center;
+}
+
+.feature-card h3, .impact-card h3 {
+    color: var(--heading);
+    margin-bottom: 1rem;
+}
+
+.impact-card h3 {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+}
+.authors-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+    gap: 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.author-card {
+    background: rgba(255,255,255,0.08);
+    padding: 3rem;
+    border-radius: 20px;
+    text-align: center;
+    border: 1px solid rgba(217, 178, 6, 0.2);
+    width: 100%;
+    height: 100%;
+}
+
+.author-image-container {
+    margin: 0 auto 2rem;
+    width: 220px;
+    height: 220px;
+}
+
+.author-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 6px solid var(--heading);
+    box-shadow: 0 0 35px rgba(217, 178, 6, 0.5),
+                0 0 60px rgba(217, 178, 6, 0.3);
+    transition: transform 0.4s;
+}
+
+.author-card:hover .author-image {
+    transform: scale(1.05);
+}
+
+.author-card h2 {
+    color: var(--heading);
+    margin-bottom: 0.5rem;
+}
+
+.author-card h3 {
+    color: #d9b206;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+}

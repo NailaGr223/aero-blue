@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report an Incident - Blue Frontier AeroWatch</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+   <nav class="navbar">
+        <div class="nav-left">
+            <div class="logo">
+            <span class="naila-logo">🛫 N</span>
+            <span class="leila-logo">💻 L</span>
+        </div>
+            <div class="title">Blue Frontier AeroWatch</div>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="index.html" >Home</a></li>
+            <li><a href="report.html"class="active">Report Incident</a></li>
+            <li><a href="paper.html">What we are based on</a></li>
+            <li><a href="about.html">About the Authors</a></li>
+        </ul>
+
+        <button id="theme-toggle" class="theme-toggle">🛫 N</button>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Report an Incident</h1>
+            <p class="subtitle">Help protect Kenya's coastline. Your report makes a difference.</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="form-container">
+            <form>
+                <label>Location</label>
+                <input type="text" placeholder="e.g. Near Lamu mangroves" required>
+
+                <label>Type of Incident</label>
+                <select>
+                    <option>Coral Bleaching</option>
+                    <option>Illegal Fishing</option>
+                    <option>Flooding / Erosion</option>
+                    <option>Mangrove Cutting</option>
+                    <option>Other</option>
+                </select>
+
+                <label>Description</label>
+                <textarea rows="5" placeholder="Tell us what you observed..."></textarea>
+
+                <button type="submit" class="btn btn-primary">Submit Report</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2026 Blue Frontier AeroWatch</p>
+        <p>Built by Naila Abdulhakim Said and Leila Abdulaziz</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
